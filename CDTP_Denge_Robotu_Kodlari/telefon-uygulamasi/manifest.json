@@ -1,0 +1,18 @@
+{
+  "name": "ÇDTP Denge Robotu Kumanda",
+  "short_name": "DengeKumanda",
+  "description": "ESP32 iki tekerlekli denge robotu için uzaktan kumanda, telemetri ve görev raporu uygulaması.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d1118",
+  "theme_color": "#0d1118",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

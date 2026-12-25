@@ -1,0 +1,5 @@
+package tr.cdtp.cdtp_robot
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()

@@ -1,0 +1,55 @@
+"""Uygulama ekranlarinin onizlemesi -> onizleme.html. Yuz olculeri robot.py'den (mm)."""
+def yuz(hal='mutlu', egim=0, pil=.8, sarj=False, w=230):
+    agiz = {'mutlu': '<path d="M-14.6 74.4A20 20 0 0 0 14.6 74.4" class="ag"/><path d="M1.6 79.6L11.8 77.4Q13.6 86.4 7.4 86.8Q2.4 87 1.6 79.6Z" fill="#E8303A"/>',
+            'dikkat': '<ellipse cx="0" cy="78" rx="4.6" ry="5" fill="#1E2326"/>', 'uzgun': '<path d="M-12 82A17 17 0 0 1 12 82" class="ag"/>'}[hal]
+    kas = {'mutlu': 'M-23 44Q-14 39-6 43.5M7 42Q15 37 24 41.5', 'dikkat': 'M-23 41Q-14 35-6 40M6 40Q14 35 23 41', 'uzgun': 'M-24 45Q-15 42-6 39M6 39Q15 42 24 45'}[hal]
+    dx, dy = {'mutlu': (-1.8, 1.5), 'dikkat': (0, 0), 'uzgun': (0, 3)}[hal]
+    goz = ''.join(f'<circle cx="{x}" cy="59" r="12.6" fill="#E8303A"/><circle cx="{x}" cy="59" r="10.2" fill="#fff"/><circle cx="{x+dx}" cy="{59+dy}" r="6.4" fill="#1E2326"/><circle cx="{x+dx+2.5}" cy="{59+dy-1.8}" r="2" fill="#fff"/>' for x in (-13, 13))
+    yarik = ''.join(f'<rect x="{s*x-2.5}" y="8.5" width="5" height="13" rx="2.5" fill="#14636A"/>' for s in (-1, 1) for x in (22, 32, 42))
+    k = 'M0 22.5C-5 18-9.5 14.6-9.5 10.2C-9.5 7-7.2 5-4.7 5C-2.6 5-.9 6.2 0 8C.9 6.2 2.6 5 4.7 5C7.2 5 9.5 7 9.5 10.2C9.5 14.6 5 18 0 22.5Z'; y = 22.5-17.5*pil
+    return f'''<svg viewBox="-66 -6 132 102" width="{w}" style="transform:rotate({egim}deg);transform-origin:50% 130%" role="img" aria-label="Robotun yüzü">
+<rect x="-54" y="30" width="108" height="61" rx="14" fill="#FFDFA6"/><g fill="none" stroke="#E8303A" stroke-width="3.4" stroke-linecap="round"><path d="{kas}"/></g>{goz}
+<circle cx="-38" cy="70" r="5.5" fill="#F4665E"/><circle cx="38" cy="70" r="5.5" fill="#F4665E"/>{agiz}
+<path d="M-53 36.5H53L60 11Q61 9 58 8Q30 0 0 0Q-30 0-58 8Q-61 9-60 11Z" fill="#F7F8F5"/><path d="M-53 36.5H53L55.6 27H-55.6Z" fill="#E8303A"/><path d="M-49.6 34H49.6L51 29.4H-51Z" fill="#F7F8F5"/>{yarik}
+<clipPath id="k{w}{hal}{int(pil*100)}"><rect x="-10" y="{y}" width="20" height="20"/></clipPath><path d="{k}" fill="#F3C9C9"/><path d="{k}" fill="#E8303A" clip-path="url(#k{w}{hal}{int(pil*100)})"/>
+{'<path d="M1.6 6.5L-3.6 14.6H-.4L-1.6 20L3.8 11.8H.6Z" fill="#fff"/>' if sarj else ''}</svg>'''
+def gorev(ad, alt, ik, sec=False): return f'<div class="kutu {"sec" if sec else ""}"><span class="ik">{ik}</span><div><b>{ad}</b><small>{alt}</small></div></div>'
+I = lambda d: f'<svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
+ik = dict(rap=I('<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"/>'), ayar=I('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>'), denge=I('<path d="M12 4v11M5 8l14-2M9 20h6M12 15l-3 5M12 15l3 5"/>'), yon=I('<path d="M4 17c0-6 5-8 9-8h6M15 5l4 4-4 4"/>'), sarj=I('<path d="M13 3L6 13h5l-1 8 7-10h-5z"/>'), tam=I('<path d="M4 9l8-4 8 4v8l-8 4-8-4zM4 9l8 4 8-4M12 13v8"/>'))
+tepsi = lambda t: f'<div class="tepsi"><i></i>{t}<i></i></div>'
+ana = f'''<div class="ust"><div class="dug">{ik['rap']}{ik['ayar']}</div>{yuz('mutlu', 4, .8, w=196)}<div class="soz"><b>Dengede duruyorum</b><span>Bağlı · eğim 1,4° öne · pil %78</span></div></div>
+<div class="alt"><h2>Hangi testi yapıyoruz?</h2>{gorev('Statik denge', '30 saniye devrilmeden dur', ik['denge'], 1)}{gorev('Yönlendirme', 'Seçilen yöne 1 metre git', ik['yon'])}{gorev('Şarj etme', 'İstasyona yerleş, şarjı başlat', ik['sarj'])}{gorev('Bütünleşik görev', 'Kutuyu taşı, sonra şarja git', ik['tam'])}</div>{tepsi('Kamerayı aç')}'''
+robot = '<svg viewBox="0 0 160 200" width="138" class="rob"><rect x="6" y="140" width="34" height="54" rx="14" fill="#111"/><rect x="120" y="140" width="34" height="54" rx="14" fill="#111"/><rect x="38" y="20" width="84" height="150" rx="6" fill="#dfe3e1"/><rect x="48" y="60" width="64" height="64" fill="#111"/><path d="M58 78h43v32h-11V94h-11v16H58zM79 99h11v11H79z" fill="#fff"/><rect x="44" y="56" width="72" height="72" rx="3" fill="none" stroke="#F47B20" stroke-width="3.5"/></svg>'
+test = f'''<div class="kam"><div class="zemin"></div><svg class="iz" viewBox="0 0 300 40"><path d="M16 20H214" stroke="#F47B20" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 13"/><circle cx="16" cy="20" r="7" fill="#fff"/></svg>{robot}</div>
+<div class="rozet">{yuz('dikkat', 3, .8, w=74)}<div><b>İleri gidiyor</b><span>Yönlendirme · ileri</span></div><em>● 00:07</em></div>
+<div class="olcum"><div class="yol"><small>Gidilen yol</small><strong>0,74 <u>m</u></strong><div class="cet"><i style="left:53.3%;width:26.7%"></i><b style="left:49.3%"></b></div><div class="cl"><span>0</span><span style="left:53.3%">0,8</span><span style="left:80%">1,2</span></div></div><div class="iki"><div><small>Eğim</small><strong>3,1°</strong></div><div><small>Robot</small><strong>Görünüyor</strong></div></div></div>{tepsi('Testi bitir')}'''
+def son(g, neden, sat): return f'''<div class="ust s {'' if g else 'k'}">{yuz('mutlu' if g else 'uzgun', 0 if g else 11, .8, w=210)}<h1>{'Geçti' if g else 'Kaldı'}</h1><p>{neden}</p></div>
+<div class="alt fis"><div class="bas"><b>Test raporu 12</b><span>22.12.2026 14:32</span></div>{''.join(f'<div class="sat"><span>{a}</span><b>{b}</b></div>' for a, b in sat)}<div class="muhur">{I('<path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v9H5z"/>')}<div><b>Rapor kilitli</b><span>Sonuç elle değiştirilemez · 7F3A 91C2</span></div></div></div>{tepsi('Raporu paylaş' if g else 'Yeniden dene')}'''
+s1 = son(1, '0,98 m ileri gitti', [('Görev', 'Yönlendirme, ileri'), ('Yol', '0,98 m (0,80–1,20)'), ('Süre', '9,2 sn'), ('Video', 'Kaydedildi')])
+s2 = son(0, 'İlaç kutusu yerinden oynadı ya da düştü', [('Görev', 'Bütünleşik görev'), ('Süre', '31,4 sn'), ('Şarj', 'Başladı'), ('Video', 'Kaydedildi')])
+css = '''.ag{fill:none;stroke:#1E2326;stroke-width:3.4;stroke-linecap:round}*{box-sizing:border-box;margin:0}body{background:#cfd8d6;font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;color:#1E2326;padding:28px;display:flex;gap:26px;justify-content:center}
+.tel{width:320px;height:692px;border-radius:44px;overflow:hidden;position:relative;background:#14636A;display:flex;flex-direction:column;box-shadow:0 0 0 9px #1E2326;flex:none}
+.ust{padding:40px 20px 14px;text-align:center;color:#fff}.ust svg{display:block;margin:0 auto}.soz{margin-top:8px}.soz b{display:block;font-size:22px;font-weight:800;letter-spacing:-.3px}.soz span{font-size:13.5px;color:#CFE6E4}
+.alt{background:#F7F8F5;border-radius:26px 26px 0 0;flex:1;padding:16px 16px 96px}.alt h2{font-size:17px;font-weight:800;margin-bottom:10px}
+.dug{position:absolute;right:20px;top:46px;display:flex;flex-direction:column;gap:14px;color:#CFE6E4}.kutu{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:8px 12px;margin-bottom:7px;border:2.5px solid #E3E8E6}.kutu b{display:block;font-size:15.5px}.kutu small{font-size:12.5px;color:#566063}.ik{width:40px;height:40px;border-radius:12px;background:#DCEBEA;color:#14636A;display:grid;place-items:center;flex:none}.sec{border-color:#F47B20}.sec .ik{background:#F47B20;color:#1E2326}
+.tepsi{position:absolute;left:14px;right:14px;bottom:18px;height:62px;background:#F47B20;border-radius:10px 10px 20px 20px;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-top:7px solid #FF9A4D}.tepsi i{width:34px;height:11px;border-radius:6px;background:#C95C0C}
+.kam{position:absolute;inset:0;background:linear-gradient(#aeb6b4 0 46%,#8b8073 46%)}.rob{position:absolute;left:150px;top:176px}.iz{position:absolute;left:20px;top:352px;width:230px}
+.rozet{position:relative;margin:40px 12px 0;background:#14636A;color:#fff;border-radius:22px;padding:8px 14px 8px 8px;display:flex;align-items:center;gap:8px}.rozet b{display:block;font-size:17px;font-weight:800}.rozet span{font-size:12.5px;color:#CFE6E4}.rozet em{margin-left:auto;font-style:normal;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.olcum{position:absolute;left:0;right:0;bottom:0;background:#F7F8F5;border-radius:26px 26px 0 0;padding:18px 18px 98px}.olcum small{font-size:12.5px;color:#566063;display:block}.olcum strong{font-size:19px;font-variant-numeric:tabular-nums}.yol strong{font-size:38px;font-weight:800;letter-spacing:-1px}.yol u{font-size:20px;text-decoration:none}.cet{height:12px;border-radius:6px;background:#DDE4E2;position:relative;margin-top:4px}.cet i{position:absolute;top:0;bottom:0;background:#5BB5AE;border-radius:3px}.cet b{position:absolute;width:6px;top:-5px;height:22px;border-radius:3px;background:#1E2326;margin-left:-3px}.cl{position:relative;height:18px;font-size:11.5px;color:#566063;margin-top:5px}.cl span{position:absolute;transform:translateX(-50%)}.cl span:first-child{transform:none}.iki{display:flex;gap:36px;margin-top:8px}
+.s h1{font-size:46px;font-weight:900;letter-spacing:-1.5px;margin-top:6px;line-height:1}.s p{font-size:15.5px;margin-top:6px}.k{background:#7B2430}.tel:has(.k){background:#7B2430}.fis .bas{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:2px dashed #C9D2D0}.bas span{font-size:12.5px;color:#566063}.sat{display:flex;justify-content:space-between;padding:8px 0;font-size:14.5px}.sat span{color:#566063}.muhur{display:flex;gap:10px;align-items:center;background:#DCEBEA;color:#14636A;border-radius:14px;padding:10px 12px;margin-top:8px}.muhur b{display:block;font-size:14px}.muhur span{font-size:12px}'''
+import pathlib
+# kahverengi robot: ayni ekranlar, yalniz renkler
+KAHVE = {'#14636A': '#43271A', '#F47B20': '#D9964F', '#FF9A4D': '#EBB47A', '#C95C0C': '#A9682B', '#FFDFA6': '#9A6340', '#F4665E': '#C77B55', '#F7F8F5': '#FBF4EA', '#DCEBEA': '#F0E1CD',
+         '#CFE6E4': '#E9D3BB', '#E3E8E6': '#EADFD1', '#5BB5AE': '#B98A4E', '#DDE4E2': '#E9DDCD', '#C9D2D0': '#D8C8B4', '#566063': '#6B5748', '#F3C9C9': '#E3C3AE'}
+def kahve(x, kep=True):
+    x = x.replace('fill="#F7F8F5"', 'fill="#7B4A2E"').replace('fill="#14636A"', 'fill="#F6E8D3"') if kep else x     # kep govdeyle ayni, cizgileri krem
+    for a, b in KAHVE.items(): x = x.replace(a, b)
+    return x
+bas = '<!doctype html><html lang="tr"><meta charset="utf-8"><title>Uygulama önizleme</title><style>'
+tel = lambda x, ad='', st='': f'<div><h3>{ad}</h3><div class="tel" style="{st}">{x}</div></div>'
+pathlib.Path('onizleme.html').write_text(bas+css+'</style><body>'+''.join(f'<div class="tel">{x}</div>' for x in (ana, test, s1, s2))+'</body></html>', encoding='utf-8')
+# .y altindaki kurallar kahverengi: secicileri tek tek .y ile basla
+import re
+y = re.sub(r'(^|})([^{}]+)\{', lambda m: m[1]+','.join('.y '+q.strip() for q in m[2].split(','))+'{', kahve(css.split('.tel{')[1].join(['.tel{', '']), 0).replace('\n', ''))
+h3 = 'h3{text-align:center;font-size:20px;margin-bottom:20px}body{background:#e6ddd2}'
+pathlib.Path('kahve.html').write_text(bas+css+h3+y+'</style><body>'+tel(ana, 'Şimdiki')+''.join(f'<div class="y">{tel(kahve(x), a)}</div>' for x, a in ((ana, 'Kahverengi'), (test, 'Test'), (s1, 'Sonuç')))+'</body></html>', encoding='utf-8')

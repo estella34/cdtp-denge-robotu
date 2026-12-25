@@ -1,0 +1,36 @@
+name: cdtp_robot
+description: ÇDTP denge robotu, mobil izleme ve değerlendirme uygulaması
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: ^3.13.0
+dependencies:
+  flutter:
+    sdk: flutter
+  camera: ^0.12.2
+  crypto: ^3.0.8
+  http: ^1.7.0
+  opencv_dart: ^2.3.3
+  path_provider: ^2.1.7
+  share_plus: ^13.3.1
+  shared_preferences: ^2.5.6
+  wakelock_plus: ^1.8.2
+dev_dependencies:
+  camera_platform_interface: ^2.15.1
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+
+# opencv_dart varsayılan olarak yalnız resim işlevlerini derler; kare bulma ve konum hesabı ayrıca istenir.
+hooks:
+  user_defines:
+    dartcv4:
+      macos: # yalnız Mac'teki testler için; Xcode olmadan da derlensin
+        generator: Unix Makefiles
+      include_modules:
+        - imgproc
+        - imgcodecs
+        - calib3d
+        - objdetect
+        - aruco
